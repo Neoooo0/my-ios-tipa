@@ -146,7 +146,9 @@ struct KeypadView: View {
                 }
                 .disabled(!isReady)
             }
-            ToolbarSpacer(placement: .topBarTrailing)
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(placement: .topBarTrailing)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("导入主题") {
                     showFileImporter = true

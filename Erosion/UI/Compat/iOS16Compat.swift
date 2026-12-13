@@ -30,6 +30,28 @@ extension View {
     }
 }
 
+// MARK: - iOS 16 backport: navigationDestination(item:) is iOS 17+
+extension View {
+    @ViewBuilder
+    func navDestinationCompat<Item: Identifiable, D: View>(
+        item: Binding<Item?>,
+        @ViewBuilder destination: @escaping (Item) -> D
+    ) -> some View {
+        if #available(iOS 17.0, *) {
+            self.navigationDestination(item: item, destination: destination)
+        } else {
+            self.navigationDestination(isPresented: Binding(
+                get: { item.wrappedValue != nil },
+                set: { newValue in if !newValue { item.wrappedValue = nil } }
+            )) {
+                if let value = item.wrappedValue {
+                    destination(value)
+                }
+            }
+        }
+    }
+}
+
 struct LegacySearchEmptyState: View {
     let query: String
     var body: some View {

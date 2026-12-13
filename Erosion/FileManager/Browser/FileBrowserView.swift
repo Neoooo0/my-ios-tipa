@@ -362,7 +362,7 @@ struct FileBrowserView: View {
                 showFolderAnalysis = false
             }
         }
-        .navigationDestination(item: $analysisNavigateURL) { targetURL in
+        .navDestinationCompat(item: $analysisNavigateURL) { targetURL in
             FileBrowserView(path: targetURL, shouldGrant: true)
         }
         .refreshable {

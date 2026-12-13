@@ -114,10 +114,15 @@ struct PosterBoardView: View {
                                     .fill(Color(.secondarySystemBackground))
                                     .overlay {
                                         if tendies.isOn {
-                                            RoundedRectangle(cornerRadius: 26)
-                                                .fill(Color.clear)
-                                                .strokeBorder(lineWidth: 2)
-                                                .foregroundStyle(Color.accentColor)
+                                            if #available(iOS 17.0, *) {
+                                                RoundedRectangle(cornerRadius: 26)
+                                                    .fill(Color.clear)
+                                                    .strokeBorder(lineWidth: 2)
+                                                    .foregroundStyle(Color.accentColor)
+                                            } else {
+                                                RoundedRectangle(cornerRadius: 26)
+                                                    .strokeBorder(Color.accentColor, lineWidth: 2)
+                                            }
                                         }
                                     }
                             }

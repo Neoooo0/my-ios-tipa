@@ -1795,7 +1795,7 @@ struct AdCacheBlockerView: View {
                 .disabled(isOperating)
             }
         }
-        .navigationDestination(item: $locateTarget) { target in
+        .navDestinationCompat(item: $locateTarget) { target in
             if let folderURL = target.folderURL {
                 AdFolderLocateBrowserView(
                     containerURL: target.containerURL,

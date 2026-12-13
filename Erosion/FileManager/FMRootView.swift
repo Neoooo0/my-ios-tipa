@@ -130,7 +130,7 @@ struct FMRootView: View {
                     goToTarget = target
                 }
             }
-            .navigationDestination(item: $goToTarget) { target in
+            .navDestinationCompat(item: $goToTarget) { target in
                 FileBrowserView(
                     path: target.url,
                     isContainer: target.isContainer,

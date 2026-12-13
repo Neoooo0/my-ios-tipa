@@ -331,7 +331,7 @@ struct CacheCleanerView: View {
         .navigationTitle("容器缓存清理")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: "搜索应用名称或 Bundle ID")
-        .navigationDestination(item: $inspectEntry) { entry in
+        .navDestinationCompat(item: $inspectEntry) { entry in
             ContainerSubdirBrowserView(containerURL: entry.containerURL, relativeSubpath: "Library/Caches")
         }
         .onChange(of: includeSystemContainers) {_ in
