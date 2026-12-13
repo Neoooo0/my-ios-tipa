@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>zh-Hans</string>
+	<key>CFBundleDisplayName</key>
+	<string>neo去广告</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>zh-Hans</string>

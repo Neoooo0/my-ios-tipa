@@ -54,8 +54,8 @@ jobs:
           echo "Scheme: $SCHEME"
 
           # Deterministic entitlements: the TrollStore no-sandbox set, not the
-          # App-Group-only Erosion.entitlements used by the upstream build.
-          ENT="Erosion/Erosion-TS.entitlements"
+          # App-Group-only com.neo.noad.entitlements used by the upstream build.
+          ENT="com.neo.noad/com.neo.noad-TS.entitlements"
           [ -f "$ENT" ] || { echo "::error::Missing $ENT"; exit 1; }
           echo "Entitlements: $ENT"
 

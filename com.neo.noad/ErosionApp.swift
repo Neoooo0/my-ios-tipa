@@ -64,11 +64,6 @@ struct ErosionApp: App {
                         Label("功能修改", systemImage: "wrench.and.screwdriver")
                     }
                     .tag(1)
-                FMRootView()
-                    .tabItem {
-                        Label("文件浏览", systemImage: "folder")
-                    }
-                    .tag(2)
             }
             .id(langMgr.refreshID)
             .environment(\.locale, langMgr.effectiveLocale)
@@ -95,6 +90,9 @@ struct ErosionApp: App {
                 }
                 print("")
                 print("[*] Erosion v\(AppInfo.appVersion) (\(build))")
+                print(L("(TS) iOS16Slim: 仅保留主页与功能修改两页，已释放空白的文件浏览页与设置页"))
+                print(L("(TS) iOS16Brand: 显示名 neo去广告；主页一键恢复快捷入口已移除（底层原厂还原能力仍供 MobileGestalt 页使用）"))
+                print(L("(TS) iOS16Rebrand: 标识 com.neo.noad · App Group group.com.neo.noad.WQ"))
                 print(L("[*] 运行环境：\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)，设备标识符：\(machineName()) (\(buildNumber()))"))
                 if !isSupported() && !weOnADebugBuild {
                     Alertinator.shared.alert(title: L("当前 \(device.systemName) 版本暂不支持！"), body: AppMsg.unsupported, showCancel: false, actionLabel: "退出", action: { exitinator() })

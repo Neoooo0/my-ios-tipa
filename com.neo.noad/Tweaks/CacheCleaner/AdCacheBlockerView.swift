@@ -996,7 +996,7 @@ private struct AdWhitelistManagerSheet: View {
         guard !isLoadingContainers else { return }
         isLoadingContainers = true
         let seed = initialContainers
-        let selfBID = Bundle.main.bundleIdentifier ?? "com.jbdotparty.Erosion"
+        let selfBID = Bundle.main.bundleIdentifier ?? "com.neo.noad"
 
         DispatchQueue.global(qos: .userInitiated).async {
             let appRaw = fsHandlers.getDirPaths(FSURL.appContainers.path)
@@ -1072,7 +1072,7 @@ struct AdCacheBlockerView: View {
     nonisolated private static let sentinelFileName = ".erosion_adlock"
 
     nonisolated fileprivate static let protectedBundleIDs: Set<String> = [
-        "com.jbdotparty.Erosion",
+        "com.neo.noad",
         "com.apple.PosterBoard",
         "com.apple.springboard",
         "com.apple.Preferences",
@@ -2095,7 +2095,7 @@ struct AdCacheBlockerView: View {
 
             var deniedContainers: Set<String> = []
             var collected: [AppAdCacheEntry] = []
-            let selfBID = Bundle.main.bundleIdentifier ?? "com.jbdotparty.Erosion"
+            let selfBID = Bundle.main.bundleIdentifier ?? "com.neo.noad"
             var completed = 0
             var lastUIUpdate = CFAbsoluteTimeGetCurrent()
 

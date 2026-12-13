@@ -661,7 +661,7 @@ struct AppDataBackupView: View {
     }
 
     private static let protectedSystemBundleIDs: Set<String> = [
-        "com.jbdotparty.Erosion",
+        "com.neo.noad",
         "com.apple.springboard",
         "com.apple.PosterBoard",
         "com.apple.Preferences"

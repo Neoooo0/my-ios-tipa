@@ -62,9 +62,9 @@ fi
 
 echo "[*] Adding entitlements..."
 if command -v ldid >/dev/null 2>&1; then
-    ldid -S"$WORKING_LOCATION/Erosion/Erosion.entitlements" "$TARGET_APP"
+    ldid -S"$WORKING_LOCATION/com.neo.noad/com.neo.noad.entitlements" "$TARGET_APP"
 else
-    codesign --force --sign - --entitlements "$WORKING_LOCATION/Erosion/Erosion.entitlements" --generate-entitlement-der --timestamp=none "$TARGET_APP"
+    codesign --force --sign - --entitlements "$WORKING_LOCATION/com.neo.noad/com.neo.noad.entitlements" --generate-entitlement-der --timestamp=none "$TARGET_APP"
 fi
 
 echo "[*] Packaging..."
