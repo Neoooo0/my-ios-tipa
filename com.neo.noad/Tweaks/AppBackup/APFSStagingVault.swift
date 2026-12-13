@@ -1,6 +1,6 @@
 //
 //  APFSStagingVault.swift
-//  Erosion
+//  neo
 //
 //  Feature #7: APFS clonefile() Zero-Space App Swap Vault with 5-Layer Foolproofing.
 //

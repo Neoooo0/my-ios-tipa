@@ -1,6 +1,6 @@
 //
 //  FileSafetyHelpers.swift
-//  Erosion
+//  neo
 //
 //  Container-root protection, SQLite companion-set (-wal/-shm/-journal) safety,
 //  friendly POSIX error translation, scoped write-grant orchestration, and async folder sizing.
@@ -217,8 +217,8 @@ public enum FileSafetyGuard {
             if protectedVaultFileNames.contains(nameLower) {
                 if p.hasPrefix(docsCanon + "/") || p.contains("/SystemGroup/") || p.contains("/AppGroup/") {
                     return LocalizationManager.isEnglish
-                        ? "Blocked: \"\(pURL.lastPathComponent)\" belongs to Erosion's factory backup vault and cannot be deleted or altered here."
-                        : "已拦截：「\(pURL.lastPathComponent)」属于 Erosion 原厂安全备份金库，禁止在文件浏览器中直接删除或篡改。"
+                        ? "Blocked: \"\(pURL.lastPathComponent)\" belongs to neo's factory backup vault and cannot be deleted or altered here."
+                        : "已拦截：「\(pURL.lastPathComponent)」属于 neo 原厂安全备份金库，禁止在文件浏览器中直接删除或篡改。"
                 }
             }
 

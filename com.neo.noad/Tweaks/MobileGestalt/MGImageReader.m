@@ -1,6 +1,6 @@
 //
 //  MGImageReader.m
-//  Erosion
+//  neo
 //
 
 #import "MGImageReader.h"

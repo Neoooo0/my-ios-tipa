@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  Erosion
+//  neo
 //
 //  Created by lunginspector on 8/14/26.
 //
@@ -10,7 +10,7 @@ import SwiftUI
 
 struct ContentView: View {
     @AppStorage("ogMachineName") var ogMachineName = ""
-    @EnvironmentObject var mgr: ErosionManager
+    @EnvironmentObject var mgr: NeoManager
     @ObservedObject private var stagingVault = APFSStagingVault.shared
     var body: some View {
         NavigationStack {
@@ -59,11 +59,11 @@ struct ContentView: View {
                     Section {
                         CompactAlert(
                             title: LocalizationManager.isEnglish
-                                ? "Do NOT Uninstall Erosion (\(stagingVault.activeStagedItemsCount) Staged)"
-                                : "切勿卸载 Erosion（暂存舱有 \(stagingVault.activeStagedItemsCount) 份待还原数据）",
+                                ? "Do NOT Uninstall neo (\(stagingVault.activeStagedItemsCount) Staged)"
+                                : "切勿卸载 neo（暂存舱有 \(stagingVault.activeStagedItemsCount) 份待还原数据）",
                             symbol: safeSymbol("externaldrive.badge.exclamationmark"),
                             text: LocalizationManager.isEnglish
-                                ? "APFS Swap Vault holds \(stagingVault.activeStagedItemsCount) staged app snapshot(s) awaiting restore. Do NOT delete Erosion until you restore and release the vault in Tweaks → App & Game Save Manager."
+                                ? "APFS Swap Vault holds \(stagingVault.activeStagedItemsCount) staged app snapshot(s) awaiting restore. Do NOT delete neo until you restore and release the vault in Tweaks → App & Game Save Manager."
                                 : "APFS 零空间暂存舱当前保存着 \(stagingVault.activeStagedItemsCount) 份应用数据等待还原。请前往「功能修改 → 应用与游戏存档管理」完成还原并释放暂存舱前，切勿卸载本应用！",
                             color: .orange
                         )
@@ -102,7 +102,7 @@ struct ContentView: View {
                     Text("注销设备 (Respring) 用于让已生效的系统参数修改重新加载；本页不提供数据清除或恢复出厂设置操作。")
                 }
             }
-            .navigationTitle("Erosion")
+            .navigationTitle("neo")
             .onAppear {
                 CrashBreadcrumb.mark("page:home")
                 if ogMachineName.isEmpty {

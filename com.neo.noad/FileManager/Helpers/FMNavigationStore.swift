@@ -1,6 +1,6 @@
 //
 //  FMNavigationStore.swift
-//  Erosion
+//  neo
 //
 //  Persists recently visited non-root folders and path canonicalization helpers.
 //

@@ -1,6 +1,6 @@
 //
 //  DeviceInfoHelpers.swift
-//  Erosion
+//  neo
 //
 //  Created by lunginspector on 8/14/26.
 //

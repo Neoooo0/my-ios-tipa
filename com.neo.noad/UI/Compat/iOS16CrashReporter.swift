@@ -104,7 +104,7 @@ enum iOS16CrashReporter {
         guard installed else { return }
         let fd = open(pathStorage, O_WRONLY | O_CREAT | O_APPEND, 0o644)
         guard fd >= 0 else { return }
-        var out = "\n===== Erosion crash =====\n"
+        var out = "\n===== neo crash =====\n"
         out += "os: \(UIDevice.current.systemName) \(UIDevice.current.systemVersion)\n"
         out += "reason: \(text)\n"
         out += "breadcrumb: "
@@ -129,7 +129,7 @@ enum iOS16CrashReporter {
         (Int32, UnsafeMutablePointer<siginfo_t>?, UnsafeMutableRawPointer?) -> Void = { sig, _, _ in
         let fd = open(pathStorage, O_WRONLY | O_CREAT | O_APPEND, 0o644)
         if fd >= 0 {
-            writeCS(fd, "\n===== Erosion crash =====\n")
+            writeCS(fd, "\n===== neo crash =====\n")
             writeCS(fd, "reason: signal ")
             writeDec(fd, Int32(sig))
             writeCS(fd, "\nbreadcrumb: ")

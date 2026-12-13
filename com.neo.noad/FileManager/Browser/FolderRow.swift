@@ -10,7 +10,7 @@ import QuickLook
 import ZIPFoundation
 
 struct FolderRow: View {
-    @EnvironmentObject var mgr: ErosionManager
+    @EnvironmentObject var mgr: NeoManager
     var file: FileItem
     var shouldGrant: Bool
     var isContainer: Bool = false

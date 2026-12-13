@@ -137,7 +137,7 @@ enum iOS16RuntimeTuning {
         let dir = NSSearchPathForDirectoriesInDomains(.documentDirectory,
                                                       .userDomainMask, true).first
             ?? NSHomeDirectory()
-        return (dir as NSString).appendingPathComponent("ErosionCrash.log")
+        return (dir as NSString).appendingPathComponent("neoCrash.log")
     }
 
     // v2's signal() handlers called ObjC/Swift APIs (DateFormatter, UIDevice,

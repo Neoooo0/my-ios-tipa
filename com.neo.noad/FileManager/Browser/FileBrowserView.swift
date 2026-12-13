@@ -38,7 +38,7 @@ nonisolated private struct ScopedImportItem: @unchecked Sendable {
 }
 
 struct FileBrowserView: View {
-    @EnvironmentObject var mgr: ErosionManager
+    @EnvironmentObject var mgr: NeoManager
     var path: URL = URL(fileURLWithPath: "/")
     var isContainer = false
     var shouldGrant = false

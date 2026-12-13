@@ -1,6 +1,6 @@
 //
 //  AppInfo.swift
-//  Erosion
+//  neo
 //
 //  Created by lunginspector on 9/12/26.
 //

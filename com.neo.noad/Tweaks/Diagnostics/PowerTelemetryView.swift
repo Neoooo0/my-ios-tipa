@@ -1,6 +1,6 @@
 //
 //  PowerTelemetryView.swift
-//  Erosion
+//  neo
 //
 //  [Experimental / 测试特性] Read-only hardware battery health (raw mAh, cycle count,
 //  voltage/amperage/wattage, cell temperature) & SoC thermal throttling telemetry
@@ -443,7 +443,7 @@ struct PowerTelemetryView: View {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
         if let data = try? encoder.encode(payload) {
-            let outURL = fm.temporaryDirectory.appendingPathComponent("Erosion_PowerTelemetry_\(Int(Date().timeIntervalSince1970)).json")
+            let outURL = fm.temporaryDirectory.appendingPathComponent("neo_PowerTelemetry_\(Int(Date().timeIntervalSince1970)).json")
             try? data.write(to: outURL, options: .atomic)
             presentShareSheet(with: outURL)
         }

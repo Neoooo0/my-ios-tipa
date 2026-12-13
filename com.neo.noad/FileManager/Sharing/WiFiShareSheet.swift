@@ -1,6 +1,6 @@
 //
 //  WiFiShareSheet.swift
-//  Erosion
+//  neo
 //
 //  SwiftUI sheet for Wi-Fi HTTP File Sharing with URL/PIN copy and lifecycle guardrails.
 //

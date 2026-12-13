@@ -1,6 +1,6 @@
 //
 //  SQLiteSnapshotHelper.swift
-//  Erosion
+//  neo
 //
 //  [Experimental / 测试特性] Zero-lock APFS clonefile() CoW snapshot reader for live
 //  system SQLite databases (Powerlog, Safari Bookmarks, VoiceMemos).

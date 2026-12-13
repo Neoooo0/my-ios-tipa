@@ -1,6 +1,6 @@
 //
 //  CacheCleanerView.swift
-//  Erosion
+//  neo
 //
 //  Safe container-level cache & temporary file cleaner for reclaiming bloated iOS "System Data" storage.
 //
@@ -738,7 +738,7 @@ struct CacheCleanerView: View {
                     totalFreedBytesHistory += Int(max(outcome.freed, 0))
                     isCleaning = false
                     Haptic.shared.play(.soft)
-                    ErosionManager.shared.refreshFiles.toggle()
+                    NeoManager.shared.refreshFiles.toggle()
                     Alertinator.shared.alert(
                         title: L("清理完成！"),
                         body: L("已安全清理「\(entry.displayTitle)」缓存，释放空间 \(AppContainerDirectoryHelper.formatBytes(outcome.freed))。")
@@ -798,7 +798,7 @@ struct CacheCleanerView: View {
                 isCleaning = false
                 if authorizedCount > 0 {
                     Haptic.shared.play(.soft)
-                    ErosionManager.shared.refreshFiles.toggle()
+                    NeoManager.shared.refreshFiles.toggle()
                 } else {
                     Haptic.shared.notify(.error)
                 }

@@ -1,6 +1,6 @@
 //
 //  VoiceMemosAIView.swift
-//  Erosion
+//  neo
 //
 //  [Experimental / 测试特性]
 //  1. Lossless Voice Memos & Call Recording audio extractor (CloudRecordings.db APFS snapshot + batch ZIP).
@@ -309,7 +309,7 @@ struct VoiceMemosAIView: View {
 
                 let stamp = DateFormatter()
                 stamp.dateFormat = "yyyyMMdd_HHmmss"
-                let zipURL = fm.temporaryDirectory.appendingPathComponent("Erosion_VoiceMemos_\(stamp.string(from: Date())).zip")
+                let zipURL = fm.temporaryDirectory.appendingPathComponent("neo_VoiceMemos_\(stamp.string(from: Date())).zip")
                 try? fm.removeItem(at: zipURL)
                 try fm.zipItem(at: stagingDir, to: zipURL, shouldKeepParent: false)
 

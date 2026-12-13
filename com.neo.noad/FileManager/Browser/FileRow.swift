@@ -10,7 +10,7 @@ import QuickLook
 import ZIPFoundation
 
 struct FileRow: View {
-    @EnvironmentObject var mgr: ErosionManager
+    @EnvironmentObject var mgr: NeoManager
     @AppStorage("hideDates") var hideDates = false
     var file: FileItem
     var isSelecting: Bool = false

@@ -1,6 +1,6 @@
 //
 //  CrashDiagnosticsView.swift
-//  Erosion
+//  neo
 //
 //  [Experimental / 测试特性] System Crash, Kernel Watchdog & Jetsam OOM Kill Analyzer
 //  and safe diagnostic log cleaner backed by systemgroup.com.apple.osanalytics.

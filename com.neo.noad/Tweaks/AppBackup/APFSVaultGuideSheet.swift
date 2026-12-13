@@ -1,6 +1,6 @@
 //
 //  APFSVaultGuideSheet.swift
-//  Erosion
+//  neo
 //
 //  Bilingual interactive step-by-step guide for APFS Zero-Space Swap Vault & ZIP Save Backups.
 //
@@ -82,16 +82,16 @@ struct APFSVaultGuideSheet: View {
                 step: "2",
                 title: apfsVaultText("Tap \"APFS Stage\" on the app card", "点击目标应用卡片上的「APFS 极速暂存」"),
                 detail: apfsVaultText(
-                    "Erosion clones the data without touching or deleting the original app container. Make sure Erosion's own signing cert has > 24h left.",
-                    "采用「只克隆不删源」协议，原应用数据丝毫不动。暂存前请确认上方显示 Erosion 自身签名剩余有效期充足（> 24 小时）。"
+                    "neo clones the data without touching or deleting the original app container. Make sure neo's own signing cert has > 24h left.",
+                    "采用「只克隆不删源」协议，原应用数据丝毫不动。暂存前请确认上方显示 neo 自身签名剩余有效期充足（> 24 小时）。"
                 )
             )
             stepRow(
                 step: "3",
                 title: apfsVaultText("Uninstall old IPA & install re-signed IPA", "卸载旧版应用，安装新签名的安装包"),
                 detail: apfsVaultText(
-                    "Remove the expired/old app, then sideload your freshly signed IPA (keep Erosion installed!).",
-                    "放心地卸载旧应用并重新安装新签名版本（切记：此时千万不要卸载 Erosion 自己！）。"
+                    "Remove the expired/old app, then sideload your freshly signed IPA (keep neo installed!).",
+                    "放心地卸载旧应用并重新安装新签名版本（切记：此时千万不要卸载 neo 自己！）。"
                 )
             )
             stepRow(
@@ -142,7 +142,7 @@ struct APFSVaultGuideSheet: View {
                 step: "B",
                 title: apfsVaultText("Stage source app with APFS Stage", "在列表中对「源应用」执行「APFS 极速暂存」"),
                 detail: apfsVaultText(
-                    "For WeChat, Erosion automatically scans and shows the count of detected 32-hex MD5 account folders before staging.",
+                    "For WeChat, neo automatically scans and shows the count of detected 32-hex MD5 account folders before staging.",
                     "暂存微信时，系统会自动探测 Documents 内检测到的 32 位 MD5 账号目录数量供核对。"
                 )
             )
@@ -150,7 +150,7 @@ struct APFSVaultGuideSheet: View {
                 step: "C",
                 title: apfsVaultText("Choose \"Restore to Chosen Container\"", "在暂存舱点击「还原至指定应用」并选中目标容器"),
                 detail: apfsVaultText(
-                    "Erosion automatically clones Documents & Support and adapts Library/Preferences/<sourceBID>.plist to <targetBID>.plist.",
+                    "neo automatically clones Documents & Support and adapts Library/Preferences/<sourceBID>.plist to <targetBID>.plist.",
                     "系统会自动克隆核心数据并将原包名对应的 Preferences/<源包名>.plist 适配映射为 <目标包名>.plist。"
                 )
             )
@@ -178,8 +178,8 @@ struct APFSVaultGuideSheet: View {
                 symbol: "exclamationmark.triangle.fill",
                 color: .red,
                 text: apfsVaultText(
-                    "NEVER uninstall Erosion while snapshots are inside the APFS Swap Vault. If SideStore cert is under 24h, refresh Erosion first!",
-                    "暂存舱内有未释放数据时，严禁卸载 Erosion！若发现顶部提示签名不足 24 小时，请务必先续签本应用再开始。"
+                    "NEVER uninstall neo while snapshots are inside the APFS Swap Vault. If SideStore cert is under 24h, refresh neo first!",
+                    "暂存舱内有未释放数据时，严禁卸载 neo！若发现顶部提示签名不足 24 小时，请务必先续签本应用再开始。"
                 )
             )
             warningBullet(

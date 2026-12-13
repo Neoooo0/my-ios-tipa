@@ -1,6 +1,6 @@
 //
 //  AppDataBackupView.swift
-//  Erosion
+//  neo
 //
 //  Third-party App & Game save backup, restore, and direct Plist/JSON editor launcher.
 //
@@ -186,8 +186,8 @@ struct AppDataBackupView: View {
                             HStack(spacing: 6) {
                                 Image(systemName: "exclamationmark.triangle.fill")
                                 Text(apfsVaultText(
-                                    "\(stagingVault.activeStagedItemsCount) staged snapshot(s) active — Do NOT uninstall Erosion until restored & verified!",
-                                    "当前有 \(stagingVault.activeStagedItemsCount) 个快照在暂存舱等待还原，释放前切勿卸载 Erosion！"
+                                    "\(stagingVault.activeStagedItemsCount) staged snapshot(s) active — Do NOT uninstall neo until restored & verified!",
+                                    "当前有 \(stagingVault.activeStagedItemsCount) 个快照在暂存舱等待还原，释放前切勿卸载 neo！"
                                 ))
                             }
                             .font(.caption.weight(.semibold))
@@ -570,8 +570,8 @@ struct AppDataBackupView: View {
         switch alert {
         case .certGate(let cert, let item, _):
             return apfsVaultText(
-                "Profile \"\(cert.profileName)\" status: \(cert.remainingDisplayText).\n\nRefresh/re-sign Erosion in SideStore or AltStore BEFORE staging \"\(item.bundleID)\" and uninstalling the old app!",
-                "描述文件「\(cert.profileName)」状态：\(cert.remainingDisplayText)。\n\n强烈建议先前往 SideStore / AltStore 续签 Erosion，再暂存「\(item.bundleID)」并卸载旧应用，避免无法打开 Erosion 还原数据！"
+                "Profile \"\(cert.profileName)\" status: \(cert.remainingDisplayText).\n\nRefresh/re-sign neo in SideStore or AltStore BEFORE staging \"\(item.bundleID)\" and uninstalling the old app!",
+                "描述文件「\(cert.profileName)」状态：\(cert.remainingDisplayText)。\n\n强烈建议先前往 SideStore / AltStore 续签 neo，再暂存「\(item.bundleID)」并卸载旧应用，避免无法打开 neo 还原数据！"
             )
         case .confirmStage(let item, let wcCount):
             let wcNote = wcCount.map {

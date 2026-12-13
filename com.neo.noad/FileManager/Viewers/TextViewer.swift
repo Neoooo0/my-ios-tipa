@@ -9,7 +9,7 @@ import SwiftUI
 
 
 struct TextViewer: View {
-    @EnvironmentObject var mgr: ErosionManager
+    @EnvironmentObject var mgr: NeoManager
     @Environment(\.dismiss) var dismiss
     
     @AppStorage("textViewerSize") var textViewerSize = 11

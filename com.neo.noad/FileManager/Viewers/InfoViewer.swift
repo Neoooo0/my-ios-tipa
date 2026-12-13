@@ -426,7 +426,7 @@ struct InfoViewer: View {
             : "已成功更新权限为 \(String(format: "%04o", verifiedMode))"
         Haptic.shared.notify(.success)
         print("(chmod) updated \(targetPath) -> \(String(format: "%04o", verifiedMode))")
-        ErosionManager.shared.refreshFiles.toggle()
+        NeoManager.shared.refreshFiles.toggle()
     }
 
     private struct PermissionBitRow: View {

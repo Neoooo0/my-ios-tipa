@@ -1,6 +1,6 @@
 //
 //  AppGroupHubView.swift
-//  Erosion
+//  neo
 //
 //  [Experimental / 测试特性] Cross-Container AppGroup Hub:
 //  1. Proxy client AppGroup discovery + Apple Intelligence & CN Call Screening .sgmodule generator/injector.
@@ -148,7 +148,7 @@ struct AppGroupHubView: View {
                     Button {
                         Alertinator.shared.alert(
                             title: L("写入 Surge 共享组目录？ [测试特性]"),
-                            body: L("请先在后台上滑关闭 Surge 主程序，再点击“确认写入”。写入完成后打开 Surge -> 模块 -> 启用「Erosion 国行 Apple 智能与来电询问分流」即可。"),
+                            body: L("请先在后台上滑关闭 Surge 主程序，再点击“确认写入”。写入完成后打开 Surge -> 模块 -> 启用「neo 国行 Apple 智能与来电询问分流」即可。"),
                             actionLabel: L("确认写入"),
                             action: { injectModuleIntoSurge(surge) }
                         )
@@ -281,15 +281,15 @@ struct AppGroupHubView: View {
 
     private func buildSGModuleContent() -> String {
         let policy = sanitizedPolicy
-        let modName = L("Erosion 国行 Apple 智能与来电询问分流 [测试特性]")
-        let modDesc = L("由 Erosion 生成：保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、区域定位校验与视觉智能置顶分流至 \(policy)。")
+        let modName = L("neo 国行 Apple 智能与来电询问分流 [测试特性]")
+        let modDesc = L("由 neo 生成：保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、区域定位校验与视觉智能置顶分流至 \(policy)。")
         let c1 = L("# 1. 国行 Siri 语音主网关与普通话来电询问必须真实 IP 直连（严禁走代理）")
         let c2 = L("# 2. Apple Intelligence 区域定位校验、PCC 隐私计算中继与匿名令牌签发（请使用支持 UDP/QUIC 的低并发干净美区节点）")
         let c3 = L("# 3. Siri ChatGPT 扩展与视觉智能（提问 + Google 识图）")
         return """
         #!name=\(modName)
         #!desc=\(modDesc)
-        #!category=Erosion
+        #!category=neo
 
         [General]
         skip-proxy = %APPEND% guzzoni.apple.com
@@ -336,7 +336,7 @@ struct AppGroupHubView: View {
 
     private func buildStashOverrideContent() -> String {
         let policy = sanitizedPolicy
-        let ovrName = L("Erosion 国行 Apple 智能与来电询问分流")
+        let ovrName = L("neo 国行 Apple 智能与来电询问分流")
         let ovrDesc = L("保持国行 Siri 与普通话询问来电原因 (guzzoni) 真实 IP 直连，同时将 Apple Intelligence 隐私云计算、定位准入与视觉智能置顶分流至 \(policy)（请确保所选美区节点已开启 udp: true）。")
         let sc1 = L("# 1. 国行 Siri 语音主网关与普通话来电询问必须真实 IP 直连（严禁走代理）")
         let sc2 = L("# 2. Apple Intelligence 区域定位校验、PCC 隐私计算中继与匿名令牌签发（置顶防 GEOSITE,apple,DIRECT 抢行）")
@@ -406,8 +406,8 @@ struct AppGroupHubView: View {
     private func exportRuleFileViaShareSheet() {
         CrashBreadcrumb.mark("op:rule-export")
         let fileName = (ruleFormat == .stashOverride)
-            ? "Erosion-AppleIntelligence-CN.stoverride"
-            : "Erosion-AppleIntelligence-CN.sgmodule"
+            ? "neo-AppleIntelligence-CN.stoverride"
+            : "neo-AppleIntelligence-CN.sgmodule"
         let outURL = fm.temporaryDirectory.appendingPathComponent(fileName)
         do {
             try? fm.removeItem(at: outURL)
@@ -449,7 +449,7 @@ struct AppGroupHubView: View {
         do {
             try fm.createDirectory(at: targetDir, withIntermediateDirectories: true)
             _ = wq.grantAccess(path: targetDir.path, requireWrite: true)
-            let targetFile = targetDir.appendingPathComponent("Erosion-AppleIntelligence-CN.sgmodule")
+            let targetFile = targetDir.appendingPathComponent("neo-AppleIntelligence-CN.sgmodule")
             if fm.fileExists(atPath: targetFile.path) {
                 let res = writeFileAtomically(data, to: targetFile)
                 if !res.0 {
@@ -591,7 +591,7 @@ struct AppGroupHubView: View {
         var lines: [String] = [
             "<!DOCTYPE NETSCAPE-Bookmark-file-1>",
             "<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=UTF-8\">",
-            "<TITLE>Safari Bookmarks (Erosion Export)</TITLE>",
+            "<TITLE>Safari Bookmarks (neo Export)</TITLE>",
             "<H1>Safari Bookmarks</H1>",
             "<DL><p>"
         ]
@@ -602,7 +602,7 @@ struct AppGroupHubView: View {
         }
         lines.append("</DL><p>")
 
-        let outURL = fm.temporaryDirectory.appendingPathComponent("SafariBookmarks_Erosion.html")
+        let outURL = fm.temporaryDirectory.appendingPathComponent("SafariBookmarks_neo.html")
         do {
             try? fm.removeItem(at: outURL)
             try lines.joined(separator: "\n").write(to: outURL, atomically: true, encoding: .utf8)
@@ -614,7 +614,7 @@ struct AppGroupHubView: View {
     }
 
     private func exportBookmarksJSON() {
-        let outURL = fm.temporaryDirectory.appendingPathComponent("SafariBookmarks_Erosion.json")
+        let outURL = fm.temporaryDirectory.appendingPathComponent("SafariBookmarks_neo.json")
         do {
             try? fm.removeItem(at: outURL)
             let encoder = JSONEncoder()

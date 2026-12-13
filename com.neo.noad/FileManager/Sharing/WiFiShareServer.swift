@@ -1,6 +1,6 @@
 //
 //  WiFiShareServer.swift
-//  Erosion
+//  neo
 //
 //  Lightweight NWListener HTTP file server with Basic Auth, 64 KB chunked streaming,
 //  ZIPFoundation folder downloads (2 GB cap), and non-destructive uploads.
@@ -125,7 +125,7 @@ final class WiFiShareServer: ObservableObject {
                 },
                 onUploadFinished: {
                     Task { @MainActor in
-                        ErosionManager.shared.refreshFiles.toggle()
+                        NeoManager.shared.refreshFiles.toggle()
                     }
                 },
                 ensureWriteAccess: { [weak self] dirPath in
@@ -582,7 +582,7 @@ private nonisolated final class WiFiShareEngine: @unchecked Sendable {
     func webUIHTML() -> String {
         let rootName = rootURL.lastPathComponent.isEmpty ? rootURL.path : rootURL.lastPathComponent
         let escapedRoot = Self.escapeHTML(rootName)
-        let titleText = isEnglish ? "Erosion Wi-Fi Share" : "Erosion Wi-Fi 文件传输"
+        let titleText = isEnglish ? "neo Wi-Fi Share" : "neo Wi-Fi 文件传输"
         let dropText = isEnglish ? "Drag & drop files here or tap Select Files" : "拖拽文件到此处，或点击下方按钮选择多个文件上传"
         let pickBtnText = isEnglish ? "Select Files to Upload" : "选择文件上传"
         let refreshBtnText = isEnglish ? "Refresh" : "刷新"
@@ -1650,7 +1650,7 @@ private nonisolated final class ConnectionSession: @unchecked Sendable {
         let bodyData = Data("401 Unauthorized\n".utf8)
         let header = """
         HTTP/1.1 401 Unauthorized\r
-        WWW-Authenticate: Basic realm="Erosion Wi-Fi Share", charset="UTF-8"\r
+        WWW-Authenticate: Basic realm="neo Wi-Fi Share", charset="UTF-8"\r
         Content-Type: text/plain; charset=utf-8\r
         Content-Length: \(bodyData.count)\r
         Connection: close\r

@@ -1,6 +1,6 @@
 //
 //  AdCacheBlockerView.swift
-//  Erosion
+//  neo
 //
 //  Accurate per-app & AppGroup splash/ad-SDK cache detector, custom watch list,
 //  one-tap locator/preview, and anti-recreate read-only POSIX chmod (0555 + 0444 sentinel / 0444 file).
@@ -1811,7 +1811,7 @@ struct AdCacheBlockerView: View {
                 PlistViewer(target.fileURL)
             } else {
                 TextViewer(target.fileURL)
-                    .environmentObject(ErosionManager.shared)
+                    .environmentObject(NeoManager.shared)
             }
         }
         .sheet(isPresented: $showAddCustomSheet) {
@@ -2042,7 +2042,7 @@ struct AdCacheBlockerView: View {
                     )
                 }
                 if !updates.isEmpty {
-                    ErosionManager.shared.refreshFiles.toggle()
+                    NeoManager.shared.refreshFiles.toggle()
                 }
             }
         }
@@ -2162,7 +2162,7 @@ struct AdCacheBlockerView: View {
                         hasSentinel: outcome.hasSentinel
                     )
                     Haptic.shared.notify(.success)
-                    ErosionManager.shared.refreshFiles.toggle()
+                    NeoManager.shared.refreshFiles.toggle()
                 } else {
                     Haptic.shared.notify(.error)
                     Alertinator.shared.alert(
@@ -2276,7 +2276,7 @@ struct AdCacheBlockerView: View {
                     )
                 }
                 if successCount > 0 {
-                    ErosionManager.shared.refreshFiles.toggle()
+                    NeoManager.shared.refreshFiles.toggle()
                 }
                 if failCount == 0 {
                     Haptic.shared.notify(.success)

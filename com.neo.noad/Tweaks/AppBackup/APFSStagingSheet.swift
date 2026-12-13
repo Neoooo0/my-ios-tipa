@@ -1,6 +1,6 @@
 //
 //  APFSStagingSheet.swift
-//  Erosion
+//  neo
 //
 //  Interactive UI for the 5-Layer Foolproof APFS clonefile() Zero-Space App Swap Vault.
 //
@@ -77,8 +77,8 @@ struct APFSStagingSheet: View {
                             .font(.subheadline.weight(.medium))
                             .multilineTextAlignment(.center)
                         Text(apfsVaultText(
-                            "Screen awake lock active. Do not leave Erosion.",
-                            "已自动锁定屏幕常亮，请勿切出或关闭 Erosion。"
+                            "Screen awake lock active. Do not leave neo.",
+                            "已自动锁定屏幕常亮，请勿切出或关闭 neo。"
                         ))
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -209,8 +209,8 @@ struct APFSStagingSheet: View {
 
                 if cert.requiresUrgentResignWarning {
                     Text(apfsVaultText(
-                        "WARNING: Less than 24 hours remain (or certificate expired). Refresh/re-sign Erosion in SideStore or AltStore BEFORE staging and uninstalling your target app — otherwise Erosion may fail to launch for restore!",
-                        "高危预警：当前 Erosion 签名剩余不足 24 小时（或已过期）！请务必先前往 SideStore / AltStore 刷新续签 Erosion，再暂存并卸载旧应用，避免无法打开本工具还原数据！"
+                        "WARNING: Less than 24 hours remain (or certificate expired). Refresh/re-sign neo in SideStore or AltStore BEFORE staging and uninstalling your target app — otherwise neo may fail to launch for restore!",
+                        "高危预警：当前 neo 签名剩余不足 24 小时（或已过期）！请务必先前往 SideStore / AltStore 刷新续签 neo，再暂存并卸载旧应用，避免无法打开本工具还原数据！"
                     ))
                     .font(.caption)
                     .foregroundStyle(.red)
@@ -643,8 +643,8 @@ struct APFSStagingSheet: View {
         switch alert {
         case .certGateWarning(let info, _):
             return apfsVaultText(
-                "Profile \"\(info.profileName)\" status: \(info.remainingDisplayText).\n\nIf Erosion's sideload certificate expires while your app data is staged inside Erosion, you will NOT be able to open Erosion to restore it!\n\nStrongly recommended: refresh/re-sign Erosion in SideStore or AltStore BEFORE staging and uninstalling the old app.",
-                "当前签名描述文件「\(info.profileName)」状态：\(info.remainingDisplayText)。\n\n如果在数据暂存期间 Erosion 签名到期，系统将无法打开 Erosion 来还原你的应用数据！\n\n强烈建议：先前往 SideStore / AltStore 为 Erosion 续签，然后再执行暂存与卸载旧应用操作。"
+                "Profile \"\(info.profileName)\" status: \(info.remainingDisplayText).\n\nIf neo's sideload certificate expires while your app data is staged inside neo, you will NOT be able to open neo to restore it!\n\nStrongly recommended: refresh/re-sign neo in SideStore or AltStore BEFORE staging and uninstalling the old app.",
+                "当前签名描述文件「\(info.profileName)」状态：\(info.remainingDisplayText)。\n\n如果在数据暂存期间 neo 签名到期，系统将无法打开 neo 来还原你的应用数据！\n\n强烈建议：先前往 SideStore / AltStore 为 neo 续签，然后再执行暂存与卸载旧应用操作。"
             )
         case .confirmStage(let item, let wcCount):
             let wcStr = wcCount.map {
@@ -668,8 +668,8 @@ struct APFSStagingSheet: View {
         case .confirmRelease(let record):
             if record.lastRestoredAt == nil {
                 return apfsVaultText(
-                    "WARNING: This snapshot has NOT been restored yet! Releasing it will permanently delete the staged snapshot from Erosion's APFSStagingVault.",
-                    "警告：该暂存快照尚未执行过还原操作！释放暂存舱将永久删除 Erosion 内的该快照副本（若原应用已被卸载将无法恢复）。"
+                    "WARNING: This snapshot has NOT been restored yet! Releasing it will permanently delete the staged snapshot from neo's APFSStagingVault.",
+                    "警告：该暂存快照尚未执行过还原操作！释放暂存舱将永久删除 neo 内的该快照副本（若原应用已被卸载将无法恢复）。"
                 )
             }
             return apfsVaultText(
@@ -986,7 +986,7 @@ private struct APFSPostRestoreGuideSheet: View {
                         .foregroundStyle(.blue)
 
                         Text(apfsVaultText(
-                            "Your snapshot is still safely kept inside Erosion's APFSStagingVault (and temporary .erosion_pre_restore_bak was cleaned up). Please launch the target app, verify all data is intact, and ONLY THEN return here to manually tap \"Release Vault\".",
+                            "Your snapshot is still safely kept inside neo's APFSStagingVault (and temporary .erosion_pre_restore_bak was cleaned up). Please launch the target app, verify all data is intact, and ONLY THEN return here to manually tap \"Release Vault\".",
                             "暂存舱内的快照副本仍为您保留（目标容器中的 .erosion_pre_restore_bak 临时目录已清理）。请先打开目标应用确认所有聊天记录/存档完好无损后，再回到暂存舱界面手动点击「释放暂存舱」。"
                         ))
                         .font(.caption)

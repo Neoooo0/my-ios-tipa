@@ -1,6 +1,6 @@
 //
-//  ErosionApp.swift
-//  Erosion
+//  NeoApp.swift
+//  neo
 //
 //  Created by lunginspector on 8/14/26.
 //
@@ -16,8 +16,8 @@ var pipe = Pipe()
 var sema = DispatchSemaphore(value: 0)
 
 @main
-struct ErosionApp: App {
-    @StateObject private var mgr = ErosionManager.shared
+struct NeoApp: App {
+    @StateObject private var mgr = NeoManager.shared
     @StateObject private var langMgr = LocalizationManager.shared
     @State private var currentTab = 0
     @State private var didBootstrapLogs = false
@@ -89,7 +89,7 @@ struct ErosionApp: App {
                     }
                 }
                 print("")
-                print("[*] Erosion v\(AppInfo.appVersion) (\(build))")
+                print("[*] neo v\(AppInfo.appVersion) (\(build))")
                 print(L("(TS) iOS16Slim: 仅保留主页与功能修改两页，已释放空白的文件浏览页与设置页"))
                 print(L("(TS) iOS16Brand: 显示名 neo去广告；主页一键恢复快捷入口已移除（底层原厂还原能力仍供 MobileGestalt 页使用）"))
                 print(L("(TS) iOS16Rebrand: 标识 com.neo.noad · App Group group.com.neo.noad.WQ"))

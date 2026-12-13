@@ -1,6 +1,6 @@
 //
 //  ConfigView.swift
-//  Erosion
+//  neo
 //
 //  Created by lunginspector on 8/21/26.
 //
@@ -27,7 +27,7 @@ private enum CloudConfigAuditState {
 }
 
 struct ConfigView: View {
-    @EnvironmentObject private var mgr: ErosionManager
+    @EnvironmentObject private var mgr: NeoManager
     @AppStorage("autoRespring") var autoRespring = false
     @State private var ftCurrentDict = NSMutableDictionary()
     @State private var ccCurrentDict = NSMutableDictionary()
@@ -402,7 +402,7 @@ struct ConfigView: View {
         } else if fm.fileExists(atPath: CNURL.cloudConfig.path) {
             if let currentDict = NSDictionary(contentsOf: CNURL.cloudConfig),
                !Self.isGenuineMDMCloudConfig(currentDict) {
-                // Remove fake supervision plist left by older Erosion versions (SEC-M4-01)
+                // Remove fake supervision plist left by older neo versions (SEC-M4-01)
                 try fm.removeItem(at: CNURL.cloudConfig)
                 try? fm.removeItem(at: CNURL.cloudConfigBackup)
                 UserDefaults.standard.set(false, forKey: "cn_cloud_config_originally_existed")

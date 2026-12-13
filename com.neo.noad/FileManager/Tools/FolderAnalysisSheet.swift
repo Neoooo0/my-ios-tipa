@@ -1,6 +1,6 @@
 //
 //  FolderAnalysisSheet.swift
-//  Erosion
+//  neo
 //
 //  Deep subfolder search (capped at 500 matches) and Top 100 largest files analyzer.
 //

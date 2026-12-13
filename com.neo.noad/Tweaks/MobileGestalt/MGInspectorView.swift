@@ -1,6 +1,6 @@
 //
 //  MGInspectorView.swift
-//  Erosion
+//  neo
 //
 //  Read-only live MobileGestalt MGCopyAnswer verifier, dynamic CacheData slot inspector,
 //  and Apple Intelligence 4-Factor readiness checkup panel.
