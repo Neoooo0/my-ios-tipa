@@ -512,6 +512,7 @@ struct AdFolderLocateBrowserView: View {
             }
         }
         .onAppear {
+            CrashBreadcrumb.mark("page:ad-blocker")
             guard parentReadyURL == nil && errorMsg == nil else { return }
             let parentURL = targetFolderURL.deletingLastPathComponent()
             let rootGrant = wq.grantAccess(path: containerURL.path, requireWrite: false)

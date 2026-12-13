@@ -98,7 +98,7 @@ struct CustomKeyView: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                 case .bool:
-                    Toggle(cstkBoolValue ? L("开启 (True)") : L("关闭 (False)"), isOn: $cstkBoolValue)
+                    SafeToggle(cstkBoolValue ? L("开启 (True)") : L("关闭 (False)"), isOn: $cstkBoolValue)
                 }
                 Button("添加自定义键值") {
                     let trimmedKey = cstkKey.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -129,19 +129,40 @@ struct CustomKeyView: View {
             
             Section {
                 ForEach(customKeys) { item in
-                    Toggle(isOn: mgIsOnBinding(for: item)) {
-                        Button {
-                            itemToEdit = item
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.key)
-                                    .foregroundStyle(Color(.label))
-                                    .lineLimit(1)
-                                    .truncationMode(.middle)
-                                Text("\(item.valueType.label)：\(item.displayValue)")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                    if #available(iOS 17.0, *) {
+                        Toggle(isOn: mgIsOnBinding(for: item)) {
+                            Button {
+                                itemToEdit = item
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.key)
+                                        .foregroundStyle(Color(.label))
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                    Text("\(item.valueType.label)：\(item.displayValue)")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
+                        }
+                    } else {
+                        HStack(spacing: 10) {
+                            Button {
+                                itemToEdit = item
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.key)
+                                        .foregroundStyle(Color(.label))
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                    Text("\(item.valueType.label)：\(item.displayValue)")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            iOS16SwitchTrack(isOn: mgIsOnBinding(for: item))
                         }
                     }
                 }
@@ -203,7 +224,7 @@ struct CustomKeyView: View {
                             .autocorrectionDisabled()
                             .modifier(TextFieldBackground())
                     case .bool:
-                        Toggle(item.boolValue ? L("开启 (True)") : L("关闭 (False)"), isOn: $item.boolValue)
+                        SafeToggle(item.boolValue ? L("开启 (True)") : L("关闭 (False)"), isOn: $item.boolValue)
                             .modifier(TextFieldBackground())
                     }
                 }

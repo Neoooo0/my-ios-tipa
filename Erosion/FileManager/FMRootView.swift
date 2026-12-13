@@ -257,6 +257,7 @@ private struct GoToPathSheet: View {
                 }
             }
             .onAppear {
+            CrashBreadcrumb.mark("page:file-browser")
                 detectClipboardPath()
             }
         }

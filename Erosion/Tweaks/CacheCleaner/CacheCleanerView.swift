@@ -340,6 +340,7 @@ struct CacheCleanerView: View {
             }
         }
         .onAppear {
+            CrashBreadcrumb.mark("page:cache-cleaner")
             if entries.isEmpty && !isScanning && !isCleaning {
                 scanCaches()
             }
@@ -395,6 +396,7 @@ struct CacheCleanerView: View {
     }
 
     private func scanCaches() {
+        CrashBreadcrumb.mark("op:cache-scan")
         guard !isScanning && !isCleaning else { return }
         let wantSystem = includeSystemContainers
         let token = ScanCancellationFlag()
@@ -756,6 +758,7 @@ struct CacheCleanerView: View {
     }
 
     private func cleanEntries(_ targets: [ContainerCacheEntry]) {
+        CrashBreadcrumb.mark("op:cache-clean-batch")
         guard !isScanning && !isCleaning else { return }
         guard !targets.isEmpty else { return }
         isCleaning = true

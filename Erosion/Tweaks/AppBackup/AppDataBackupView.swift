@@ -516,6 +516,7 @@ struct AppDataBackupView: View {
             }
         }
         .onAppear {
+            CrashBreadcrumb.mark("page:app-backup")
             loadLocalBackups()
             stagingVault.refreshCertificateStatus()
             stagingVault.reloadRecords()

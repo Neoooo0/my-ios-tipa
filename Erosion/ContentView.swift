@@ -124,6 +124,7 @@ struct ContentView: View {
                 SettingsView()
             }
             .onAppear {
+                CrashBreadcrumb.mark("page:home")
                 if ogMachineName.isEmpty {
                     ogMachineName = machineName()
                 }

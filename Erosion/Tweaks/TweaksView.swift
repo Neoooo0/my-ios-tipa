@@ -52,6 +52,7 @@ struct TweaksView: View {
                 }
             }
             .navigationTitle("功能修改")
+            .onAppear { CrashBreadcrumb.mark("page:tweaks") }
         }
     }
 }

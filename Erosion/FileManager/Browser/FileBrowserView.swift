@@ -563,8 +563,8 @@ struct FileBrowserView: View {
                     Text("平铺").tag(2)
                     Text("分组").tag(3)
                 }
-                Toggle("隐藏修改日期", isOn: $hideDates)
-                Toggle(
+                SafeToggle("隐藏修改日期", isOn: $hideDates)
+                SafeToggle(
                     LocalizationManager.isEnglish ? "Show Folder Sizes" : "显示文件夹大小",
                     isOn: $showFolderSizes
                 )
@@ -586,7 +586,7 @@ struct FileBrowserView: View {
                         Text(textViewerSize.description)
                     }
                 }
-                Toggle("等宽字体", isOn: $useMonospaced)
+                SafeToggle("等宽字体", isOn: $useMonospaced)
             } header: {
                 HeaderLabel("文本查看器", symbol: "doc.plaintext")
             }

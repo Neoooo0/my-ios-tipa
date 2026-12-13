@@ -564,7 +564,7 @@ struct MGInspectorView: View {
             let descBySlot: [Int: [MGSlotDescriptorInfo]] = Dictionary(grouping: descriptors.filter { $0.slotIndex >= 0 }, by: \.slotIndex)
 
             Section {
-                Toggle("仅显示与原厂备份不同的槽位", isOn: $filterModifiedOnly)
+                SafeToggle("仅显示与原厂备份不同的槽位", isOn: $filterModifiedOnly)
             }
 
             let matchingSlots = (0..<layout.slotCount).filter { slotIdx in

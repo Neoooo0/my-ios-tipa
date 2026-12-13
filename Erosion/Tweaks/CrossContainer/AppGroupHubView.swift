@@ -404,6 +404,7 @@ struct AppGroupHubView: View {
     }
 
     private func exportRuleFileViaShareSheet() {
+        CrashBreadcrumb.mark("op:rule-export")
         let fileName = (ruleFormat == .stashOverride)
             ? "Erosion-AppleIntelligence-CN.stoverride"
             : "Erosion-AppleIntelligence-CN.sgmodule"

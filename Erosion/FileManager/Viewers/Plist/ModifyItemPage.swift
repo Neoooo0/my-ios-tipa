@@ -74,7 +74,7 @@ struct ModifyItemPage: View {
                 case .data:
                     Text(activeBinding.wrappedValue.stringVal)
                 case .bool:
-                    Toggle(activeBinding.wrappedValue.boolVal ? L("开启 (True)") : L("关闭 (False)"), isOn: activeBinding.boolVal)
+                    SafeToggle(activeBinding.wrappedValue.boolVal ? L("开启 (True)") : L("关闭 (False)"), isOn: activeBinding.boolVal)
                         .disabled(!isEditing)
                         .onChange(of: draftItem.boolVal) { newVal in
                             draftItem.stringVal = newVal ? "true" : "false"

@@ -138,7 +138,7 @@ struct GestaltView: View {
                             .buttonStyle(.plain)
                         }
                     }
-                    Toggle("自定义机型名称", isOn: $mgEnableDeviceName)
+                    SafeToggle("自定义机型名称", isOn: $mgEnableDeviceName)
                     if mgEnableDeviceName {
                         TextField("输入自定义机型名称", text: $mgDeviceName)
                     }
@@ -754,7 +754,7 @@ struct GestaltView: View {
                                 
                                 Section {
                                     PlainToggle(L("显示被隐藏的修改项"), infoType: .warning, infoMessage: MGMsg.hidTweakWarn, isOn: $mgOverrideGates)
-                                    Toggle("启用自定义键值功能", isOn: $showCustomKeys)
+                                    SafeToggle("启用自定义键值功能", isOn: $showCustomKeys)
                                     HStack {
                                         Text("安全原位写入 + 物理刷盘 (F_FULLFSYNC)")
                                         Spacer()

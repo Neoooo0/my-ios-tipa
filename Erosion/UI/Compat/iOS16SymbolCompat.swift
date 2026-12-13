@@ -120,14 +120,17 @@ enum iOS16RuntimeTuning {
         if UserDefaults.standard.object(forKey: key) == nil {
             UserDefaults.standard.set(false, forKey: key)
             print("(TS) iOS16RuntimeTuning: 已关闭 iOS 16 上不存在的 CSStore2 inode 发现快扫描")
+            print("(TS) iOS16RuntimeTuning: 已启用 iOS 16 安全开关渲染（绕开 UISwitch/CoreImage 空指针）")
         }
 
-        installCrashLogger()
+        // v3: install signal-safe reporter BEFORE reading the previous log.
+        iOS16CrashReporter.install(logPath: crashLogPath())
         let log = crashLogPath()
         if fm.fileExists(atPath: log),
            let s = try? String(contentsOfFile: log, encoding: .utf8), !s.isEmpty {
-            print(L("(TS) 检测到上次崩溃日志（\(log)）：\n\(String(s.prefix(4000)))"))
+            print(L("(TS) 检测到上次崩溃日志（\(log)）：\n\(String(s.prefix(12000)))"))
         }
+        print(iOS16CrashReporter.startupSymbolicationReport())
     }
 
     static func crashLogPath() -> String {
@@ -137,36 +140,13 @@ enum iOS16RuntimeTuning {
         return (dir as NSString).appendingPathComponent("ErosionCrash.log")
     }
 
-    private static func record(_ reason: String, stack: Bool = true) {
-        let df = DateFormatter()
-        df.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        var text = "\n===== Erosion crash =====\n"
-        text += "time: \(df.string(from: Date()))\n"
-        text += "os: \(UIDevice.current.systemName) \(UIDevice.current.systemVersion)\n"
-        text += "reason: \(reason)\n"
-        if stack {
-            text += Thread.callStackSymbols.joined(separator: "\n") + "\n"
-        }
-        if let data = text.data(using: .utf8) {
-            let path = crashLogPath()
-            if let fh = FileHandle(forWritingAtPath: path) {
-                fh.seekToEndOfFile(); fh.write(data); try? fh.close()
-            } else {
-                try? data.write(to: URL(fileURLWithPath: path))
-            }
-        }
-    }
-
-    private static func installCrashLogger() {
-        NSSetUncaughtExceptionHandler { ex in
-            iOS16RuntimeTuning.recordException(ex)
-        }
-        signal(SIGABRT) { _ in iOS16RuntimeTuning.record("SIGABRT", stack: false); signal(SIGABRT, SIG_DFL); raise(SIGABRT) }
-        signal(SIGSEGV) { _ in iOS16RuntimeTuning.record("SIGSEGV", stack: false); signal(SIGSEGV, SIG_DFL); raise(SIGSEGV) }
-        signal(SIGBUS)  { _ in iOS16RuntimeTuning.record("SIGBUS", stack: false);  signal(SIGBUS, SIG_DFL);  raise(SIGBUS) }
-    }
+    // v2's signal() handlers called ObjC/Swift APIs (DateFormatter, UIDevice,
+    // FileHandle) from a signal context — async-signal-unsafe and a possible
+    // secondary SIGSEGV source. v3 delegates everything to iOS16CrashReporter,
+    // whose handler only uses open/write/_exit on preallocated C buffers.
 
     static func recordException(_ ex: NSException) {
-        record("NSException \(ex.name.rawValue): \(ex.reason ?? "")")
+        CrashBreadcrumb.mark("objc-exception: \(ex.name.rawValue)")
+        iOS16CrashReporter.writeNote("NSException \(ex.name.rawValue): \(ex.reason ?? "")")
     }
 }

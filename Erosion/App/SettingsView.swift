@@ -22,7 +22,7 @@ struct SettingsView: View {
                         Text("简体中文").tag("zh-Hans")
                         Text("English").tag("en")
                     }
-                    Toggle("应用修改后自动注销", isOn: $autoRespring)
+                    SafeToggle("应用修改后自动注销", isOn: $autoRespring)
                     PlainToggle(
                         "[测试特性] CSStore2 极速容器映射引擎",
                         subtitle: "通过 LaunchServices 二进制库毫秒级解析全机应用与共享组，替代慢速 Inode 遍历",

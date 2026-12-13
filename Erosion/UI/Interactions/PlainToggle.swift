@@ -36,21 +36,59 @@ struct PlainToggle: View {
     
     public var body: some View {
         if doubleSysVrs() >= minVrs && doubleSysVrs() <= maxVrs {
-            Toggle(isOn: $isOn) {
-                HStack(spacing: 10) {
-                    if !icon.isEmpty {
-                        Image(systemName: safeSymbol(icon))
-                            .frame(width: 22, height: 22, alignment: .center)
-                    }
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(text.loc)
-                        if !subtitle.isEmpty {
-                            Text(subtitle.loc)
-                                .font(.caption)
-                                .foregroundStyle(infoType == .warning ? Color.orange : Color.secondary)
+            if #available(iOS 17.0, *) {
+                Toggle(isOn: $isOn) {
+                    HStack(spacing: 10) {
+                        if !icon.isEmpty {
+                            Image(systemName: safeSymbol(icon))
+                                .frame(width: 22, height: 22, alignment: .center)
+                        }
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(text.loc)
+                            if !subtitle.isEmpty {
+                                Text(subtitle.loc)
+                                    .font(.caption)
+                                    .foregroundStyle(infoType == .warning ? Color.orange : Color.secondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        if infoType == .info || infoType == .warning {
+                            Button(action: {
+                                Alertinator.shared.alert(title: infoTitle, body: infoMessage)
+                            }) {
+                                Image(systemName: infoType == .info ? "info.circle" : "exclamationmark.triangle")
+                                    .foregroundStyle(infoType == .warning ? Color.orange : Color.accentColor)
+                            }
+                            .buttonStyle(.plain)
+                            .padding(.trailing, 6)
                         }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            } else {
+                // iOS 16: flatten into sibling controls so the info Button is
+                // never nested inside the toggle Button. No UISwitch is created.
+                HStack(spacing: 10) {
+                    Button {
+                        isOn.toggle()
+                    } label: {
+                        HStack(spacing: 10) {
+                            if !icon.isEmpty {
+                                Image(systemName: safeSymbol(icon))
+                                    .frame(width: 22, height: 22, alignment: .center)
+                            }
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(text.loc)
+                                if !subtitle.isEmpty {
+                                    Text(subtitle.loc)
+                                        .font(.caption)
+                                        .foregroundStyle(infoType == .warning ? Color.orange : Color.secondary)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                    .buttonStyle(.plain)
+
                     if infoType == .info || infoType == .warning {
                         Button(action: {
                             Alertinator.shared.alert(title: infoTitle, body: infoMessage)
@@ -61,6 +99,8 @@ struct PlainToggle: View {
                         .buttonStyle(.plain)
                         .padding(.trailing, 6)
                     }
+
+                    iOS16SwitchTrack(isOn: $isOn)
                 }
             }
         }
