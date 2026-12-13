@@ -33,7 +33,7 @@ extension View {
 // MARK: - iOS 16 backport: navigationDestination(item:) is iOS 17+
 extension View {
     @ViewBuilder
-    func navDestinationCompat<Item: Identifiable, D: View>(
+    func navDestinationCompat<Item: Hashable, D: View>(
         item: Binding<Item?>,
         @ViewBuilder destination: @escaping (Item) -> D
     ) -> some View {
