@@ -12,6 +12,7 @@
 //
 
 import Foundation
+import UIKit
 import Darwin
 import MachO
 
@@ -43,7 +44,7 @@ enum CrashBreadcrumb {
         let n = min(bytes.count, capacity - 1)
         lock.lock()
         for i in 0..<capacity { storage[i] = 0 }
-        for i in 0..<n { storage[i] = CChar(bitPattern: bytes[i]) }
+        for i in 0..<n { storage[i] = bytes[i] }
         lock.unlock()
     }
 
@@ -73,7 +74,7 @@ enum iOS16CrashReporter {
         let bytes = Array(logPath.utf8CString)
         let n = min(bytes.count, pathCapacity - 1)
         for i in 0..<pathCapacity { pathStorage[i] = 0 }
-        for i in 0..<n { pathStorage[i] = CChar(bitPattern: bytes[i]) }
+        for i in 0..<n { pathStorage[i] = bytes[i] }
 
         // Alternate signal stack: lets the handler run even when the original
         // stack is exhausted or corrupted.
