@@ -68,7 +68,7 @@ struct CrashDiagnosticsView: View {
         List {
             Section {
                 HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "flask.fill")
+                    Image(systemName: safeSymbol("flask.fill"))
                         .foregroundStyle(Color.orange)
                         .padding(.top, 2)
                     VStack(alignment: .leading, spacing: 4) {
@@ -117,7 +117,7 @@ struct CrashDiagnosticsView: View {
                     }
                 }
             } header: {
-                HeaderLabel(L("概览与空间清理 [测试]"), symbol: "stethoscope")
+                HeaderLabel(L("概览与空间清理 [测试]"), symbol: safeSymbol("stethoscope"))
             }
 
             Section {

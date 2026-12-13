@@ -58,7 +58,7 @@ struct PowerTelemetryView: View {
         List {
             Section {
                 HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "flask.fill")
+                    Image(systemName: safeSymbol("flask.fill"))
                         .foregroundStyle(Color.orange)
                         .padding(.top, 2)
                     VStack(alignment: .leading, spacing: 4) {
@@ -95,7 +95,7 @@ struct PowerTelemetryView: View {
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             } header: {
-                HeaderLabel(L("实时芯片温控与数据源状态"), symbol: "thermometer.medium")
+                HeaderLabel(L("实时芯片温控与数据源状态"), symbol: safeSymbol("thermometer.medium"))
             }
 
             if let latest = latestBattery {
@@ -142,7 +142,7 @@ struct PowerTelemetryView: View {
                     }
                     metricRow(title: L("最近快照采样时间"), value: formatDate(latest.timestamp))
                 } header: {
-                    HeaderLabel(L("物理电芯全维度指标 [测试]"), symbol: "battery.100percent.bolt")
+                    HeaderLabel(L("物理电芯全维度指标 [测试]"), symbol: safeSymbol("battery.100percent.bolt"))
                 } footer: {
                     Text("提示：系统“设置 -> 电池健康”显示的百分比经过平滑校准算法修饰，而 AppleRawMaxCapacity 反映 PMU 电量计芯片测得的真实物理满电容量。")
                 }
@@ -192,7 +192,7 @@ struct PowerTelemetryView: View {
                         }
                     }
                 } header: {
-                    HeaderLabel(L("近期电池采样流水（最近 15 条）"), symbol: "chart.xyaxis.line")
+                    HeaderLabel(L("近期电池采样流水（最近 15 条）"), symbol: safeSymbol("chart.xyaxis.line"))
                 }
             }
         }

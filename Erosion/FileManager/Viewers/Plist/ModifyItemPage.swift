@@ -85,9 +85,9 @@ struct ModifyItemPage: View {
                 }
             } header: {
                 if activeBinding.wrappedValue.type == .dict || activeBinding.wrappedValue.type == .array {
-                    HeaderLabel(L("键值 (\(activeBinding.wrappedValue.dictVal.count) 项)"), symbol: "character.cursor.ibeam")
+                    HeaderLabel(L("键值 (\(activeBinding.wrappedValue.dictVal.count) 项)"), symbol: safeSymbol("character.cursor.ibeam"))
                 } else {
-                    HeaderLabel("键值", symbol: "character.cursor.ibeam")
+                    HeaderLabel("键值", symbol: safeSymbol("character.cursor.ibeam"))
                 }
             }
             

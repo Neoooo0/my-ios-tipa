@@ -97,7 +97,7 @@ struct FolderAnalysisSheet: View {
                 if let accessError {
                     CompactAlert(
                         title: LocalizationManager.isEnglish ? "Directory Inaccessible" : "无法读取目录",
-                        symbol: "lock.trianglebadge.exclamationmark",
+                        symbol: safeSymbol("lock.trianglebadge.exclamationmark"),
                         text: accessError,
                         color: .orange
                     )
@@ -293,7 +293,7 @@ struct FolderAnalysisSheet: View {
                 }
             }
         } header: {
-            HeaderLabel(LocalizationManager.isEnglish ? "Top 100 Largest Files" : "体积最大前 100 个文件", symbol: "chart.bar.doc.horizontal")
+            HeaderLabel(LocalizationManager.isEnglish ? "Top 100 Largest Files" : "体积最大前 100 个文件", symbol: safeSymbol("chart.bar.doc.horizontal"))
         } footer: {
             Text(
                 LocalizationManager.isEnglish
@@ -361,7 +361,7 @@ struct FolderAnalysisSheet: View {
                 Button {
                     onNavigateToFolder?(entry.parentURL)
                 } label: {
-                    Image(systemName: "folder.badge.gearshape")
+                    Image(systemName: safeSymbol("folder.badge.gearshape"))
                         .foregroundStyle(Color.accentColor)
                 }
                 .buttonStyle(.borderless)

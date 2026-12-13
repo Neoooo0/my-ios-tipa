@@ -117,7 +117,7 @@ struct FileBrowserView: View {
                         }
                     }
                 } else if showFailure {
-                    CompactAlert(title: "无法加载目录文件！", symbol: "folder.badge.questionmark", text: failMsg)
+                    CompactAlert(title: "无法加载目录文件！", symbol: safeSymbol("folder.badge.questionmark"), text: failMsg)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 } else if dirFiles.isEmpty {
@@ -220,7 +220,7 @@ struct FileBrowserView: View {
                         }
                         .disabled(chosenSort == .system)
                     } label: {
-                        Label("排序", systemImage: "line.3.horizontal.decrease")
+                        Label("排序", systemImage: safeSymbol("line.3.horizontal.decrease"))
                     }
                     .labelStyle(.iconOnly)
                 }
@@ -249,7 +249,7 @@ struct FileBrowserView: View {
                                 Button {
                                     promptNewPlist()
                                 } label: {
-                                    Label("属性列表 (Plist)", systemImage: "tablecells")
+                                    Label("属性列表 (Plist)", systemImage: safeSymbol("tablecells"))
                                 }
                                 
                                 Button {

@@ -431,13 +431,17 @@ struct CacheCleanerView: View {
 
             for rawPath in uniquePaths {
                 if token.isCancelled { break }
-                let entry = Self.scanSingleContainer(
-                    rawPath: rawPath,
-                    wantSystem: wantSystem,
-                    selfBID: selfBID,
-                    deniedContainers: &deniedContainers,
-                    cancelFlag: token
-                )
+                // 307+ containers on iOS 16: keep the per-container autorelease
+                // peak bounded so jetsam does not kill the app mid-scan.
+                let entry: ContainerCacheEntry? = autoreleasepool {
+                    Self.scanSingleContainer(
+                        rawPath: rawPath,
+                        wantSystem: wantSystem,
+                        selfBID: selfBID,
+                        deniedContainers: &deniedContainers,
+                        cancelFlag: token
+                    )
+                }
                 if token.isCancelled { break }
                 completedCount += 1
                 if let entry {

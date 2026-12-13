@@ -27,7 +27,7 @@ struct TweaksView: View {
                         destination: AdCacheBlockerView()
                     )
                 } header: {
-                    HeaderLabel("应用存档与空间清理", symbol: "externaldrive.badge.checkmark")
+                    HeaderLabel("应用存档与空间清理", symbol: safeSymbol("externaldrive.badge.checkmark"))
                 }
                 
                 Section {
@@ -46,7 +46,7 @@ struct TweaksView: View {
                     NavigationLink("[测试特性] 共享组分流规则与书签导出", destination: AppGroupHubView())
                     NavigationLink("[测试特性] 语音备忘录提取与 AI 模型体检", destination: VoiceMemosAIView())
                 } header: {
-                    HeaderLabel("跨容器实验特性（测试特性）", symbol: "flask")
+                    HeaderLabel("跨容器实验特性（测试特性）", symbol: safeSymbol("flask"))
                 } footer: {
                     Text("以上实验模块与设置页中的「CSStore2 极速容器映射引擎」均为 v0.8.0 测试特性：所有系统数据库均采用 APFS clonefile() 零锁只读快照读取，不修改原始守护进程文件。")
                 }

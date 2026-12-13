@@ -105,6 +105,20 @@ class FSHandlers {
     
     func getContainerPath(at containerURL: URL = FSURL.appContainers, forMatch match: String, hashOnly: Bool = false) -> String {
         let normRoot = CSStoreEngine.normalizeVarPath(containerURL.path)
+        // Unsandboxed (iOS 16 + TrollStore): resolve by direct enumeration,
+        // avoiding lookupAppContainer -> loadSnapshot(allowInodeDiscovery: true)
+        // which triggers a full-volume inode scan with no CSStore2 on iOS 16.
+        if UnsandboxedContainerAccess.isActive,
+           let roots = UnsandboxedContainerAccess.containerRoots(at: normRoot) {
+            for path in roots {
+                let url = URL(fileURLWithPath: path)
+                if let appName = getBIDFromXattr(url),
+                   appName.caseInsensitiveCompare(match) == .orderedSame {
+                    return hashOnly ? url.lastPathComponent : url.path
+                }
+            }
+            return ""
+        }
         if normRoot == "/var/mobile/Containers/Data/Application" {
             let (snapLoaded, fastHit) = CSStoreEngine.shared.lookupAppContainer(forBundleID: match)
             if let fastHit, !fastHit.isEmpty {

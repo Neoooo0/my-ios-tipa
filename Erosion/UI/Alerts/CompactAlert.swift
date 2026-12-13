@@ -16,7 +16,7 @@ struct CompactAlert: View {
     public var body: some View {
         HStack(spacing: 10) {
             if !symbol.isEmpty {
-                Image(systemName: symbol)
+                Image(systemName: safeSymbol(symbol))
                     .imageScale(.large)
             }
             VStack(alignment: .leading) {

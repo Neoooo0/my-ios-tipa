@@ -123,7 +123,7 @@ struct FileRow: View {
                             Button {
                                 showPlistViewer.toggle()
                             } label: {
-                                Label("Plist 查看器", systemImage: "tablecells")
+                                Label("Plist 查看器", systemImage: safeSymbol("tablecells"))
                             }
                         }
                         

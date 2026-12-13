@@ -496,7 +496,7 @@ struct AdFolderLocateBrowserView: View {
                 List {
                     CompactAlert(
                         title: LocalizationManager.isEnglish ? "Unable to Locate Path" : "无法定位广告位置",
-                        symbol: "folder.badge.questionmark",
+                        symbol: safeSymbol("folder.badge.questionmark"),
                         text: errorMsg,
                         color: .orange
                     )
@@ -1576,14 +1576,14 @@ struct AdCacheBlockerView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } icon: {
-                        Image(systemName: "shield.lefthalf.filled.badge.checkmark")
+                        Image(systemName: safeSymbol("shield.lefthalf.filled.badge.checkmark"))
                             .foregroundStyle(Color.accentColor)
                             .font(.caption)
                     }
                 }
                 .padding(.vertical, 2)
             } header: {
-                HeaderLabel(Self.isEn ? "Boundary & Network Pairing Tip" : "生效边界与搭配建议", symbol: "network.badge.shield.half.filled")
+                HeaderLabel(Self.isEn ? "Boundary & Network Pairing Tip" : "生效边界与搭配建议", symbol: safeSymbol("network.badge.shield.half.filled"))
             }
 
             if isScanning || isOperating {

@@ -16,7 +16,7 @@ struct PlainAlert: View {
     var body: some View {
         HStack(spacing: 10) {
             if !symbol.isEmpty {
-                Image(systemName: symbol)
+                Image(systemName: safeSymbol(symbol))
                     .foregroundStyle(color)
                     .imageScale(.large)
             }

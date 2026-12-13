@@ -66,7 +66,7 @@ struct AppGroupHubView: View {
         List {
             Section {
                 HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "flask.fill")
+                    Image(systemName: safeSymbol("flask.fill"))
                         .foregroundStyle(Color.orange)
                         .padding(.top, 2)
                     VStack(alignment: .leading, spacing: 4) {
@@ -96,7 +96,7 @@ struct AppGroupHubView: View {
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             } header: {
-                HeaderLabel(L("共享组探测状态 [测试]"), symbol: "square.stack.3d.up")
+                HeaderLabel(L("共享组探测状态 [测试]"), symbol: safeSymbol("square.stack.3d.up"))
             }
 
             Section {
@@ -153,7 +153,7 @@ struct AppGroupHubView: View {
                             action: { injectModuleIntoSurge(surge) }
                         )
                     } label: {
-                        Label("一键注入至本机 \(surge.clientName) 模块目录 [测试]", systemImage: "bolt.horizontal.circle.fill")
+                        Label("一键注入至本机 \(surge.clientName) 模块目录 [测试]", systemImage: safeSymbol("bolt.horizontal.circle.fill"))
                     }
                 }
 
@@ -168,7 +168,7 @@ struct AppGroupHubView: View {
                         .padding(.vertical, 4)
                 }
             } header: {
-                HeaderLabel(L("[测试特性] Apple 智能与普通话来电询问共存分流"), symbol: "network.badge.shield.half.filled")
+                HeaderLabel(L("[测试特性] Apple 智能与普通话来电询问共存分流"), symbol: safeSymbol("network.badge.shield.half.filled"))
             } footer: {
                 Text("核心原理：将 guzzoni.apple.com / siri.apple.com / smoot.apple.com 设为 DIRECT 并加入真实 IP 白名单（always-real-ip / fake-ip-filter），保障国行 Siri 与普通话来电筛选秒通；同时将 gspe1-ssl、apple-relay.*、OpenAI 与 Google 视觉智能置顶分流至美区策略组（注意：所选美区节点需支持 UDP/QUIC）。")
             }
@@ -189,7 +189,7 @@ struct AppGroupHubView: View {
                         }
                     }
                 } header: {
-                    HeaderLabel(L("本机已安装代理工具共享组 [测试]"), symbol: "folder.badge.gearshape")
+                    HeaderLabel(L("本机已安装代理工具共享组 [测试]"), symbol: safeSymbol("folder.badge.gearshape"))
                 }
             }
 
@@ -221,7 +221,7 @@ struct AppGroupHubView: View {
                     Button {
                         exportBookmarksJSON()
                     } label: {
-                        Label("导出 JSON 结构化书签备份", systemImage: "curlybraces")
+                        Label("导出 JSON 结构化书签备份", systemImage: safeSymbol("curlybraces"))
                     }
 
                     ForEach(bookmarks.prefix(8)) { bm in

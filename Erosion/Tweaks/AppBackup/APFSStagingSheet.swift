@@ -223,7 +223,7 @@ struct APFSStagingSheet: View {
         } header: {
             HeaderLabel(
                 apfsVaultText("Certificate Expiry Status", "证书有效期检查"),
-                symbol: "signature"
+                symbol: safeSymbol("signature")
             )
         }
     }
@@ -305,7 +305,7 @@ struct APFSStagingSheet: View {
 
             if let wcCount = record.weChatAccountCount {
                 HStack(spacing: 6) {
-                    Image(systemName: "person.2.badge.key.fill")
+                    Image(systemName: safeSymbol("person.2.badge.key.fill"))
                     Text(wcCount > 0
                         ? apfsVaultText(
                             "Detected \(wcCount) WeChat MD5 account folder(s)",
@@ -372,7 +372,7 @@ struct APFSStagingSheet: View {
                 } label: {
                     Label(
                         apfsVaultText("Chosen Target...", "指定容器/多开"),
-                        systemImage: "arrow.triangle.branch"
+                        systemImage: safeSymbol("arrow.triangle.branch")
                     )
                     .font(.caption.weight(.semibold))
                 }
@@ -438,7 +438,7 @@ struct APFSStagingSheet: View {
                             }
                         } else if let wcCount = sourceWeChatPreview {
                             HStack(spacing: 6) {
-                                Image(systemName: "person.2.badge.key.fill")
+                                Image(systemName: safeSymbol("person.2.badge.key.fill"))
                                 Text(wcCount > 0
                                     ? apfsVaultText(
                                         "Detected \(wcCount) WeChat MD5 account folder(s) ready to clone",
@@ -464,7 +464,7 @@ struct APFSStagingSheet: View {
                                 "Stage Now via APFS clonefile()",
                                 "立即执行 APFS 零空间暂存 (CoW)"
                             ),
-                            systemImage: "bolt.shield.fill"
+                            systemImage: safeSymbol("bolt.shield.fill")
                         )
                         .font(.subheadline.weight(.semibold))
                     }
@@ -473,7 +473,7 @@ struct APFSStagingSheet: View {
         } header: {
             HeaderLabel(
                 apfsVaultText("Stage New App Container", "新建应用暂存快照"),
-                symbol: "externaldrive.fill.badge.plus"
+                symbol: safeSymbol("externaldrive.fill.badge.plus")
             )
         } footer: {
             Text(apfsVaultText(
@@ -940,7 +940,7 @@ private struct APFSPostRestoreGuideSheet: View {
                                 "Preferences adapted: \(outcome.sourceBundleID).plist → \(outcome.targetBundleID).plist",
                                 "已自动适配跨包名配置：\(outcome.sourceBundleID).plist → \(outcome.targetBundleID).plist"
                             ),
-                            systemImage: "doc.badge.gearshape"
+                            systemImage: safeSymbol("doc.badge.gearshape")
                         )
                         .font(.caption)
                         .foregroundStyle(.blue)
@@ -952,7 +952,7 @@ private struct APFSPostRestoreGuideSheet: View {
                                 "WeChat MD5 account folders restored: \(wc)",
                                 "微信 32 位 MD5 账号数据目录已还原：\(wc) 个"
                             ),
-                            systemImage: "person.2.badge.key.fill"
+                            systemImage: safeSymbol("person.2.badge.key.fill")
                         )
                         .font(.caption)
                         .foregroundStyle(.teal)
@@ -980,7 +980,7 @@ private struct APFSPostRestoreGuideSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Label(
                             apfsVaultText("2. Verify Before Tapping \"Release Vault\"", "2. 验证数据后再手动“释放暂存舱”"),
-                            systemImage: "lock.open.trianglebadge.exclamationmark"
+                            systemImage: safeSymbol("lock.open.trianglebadge.exclamationmark")
                         )
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.blue)
@@ -1006,7 +1006,7 @@ private struct APFSPostRestoreGuideSheet: View {
                     } label: {
                         Label(
                             apfsVaultText("Open Target App to Verify", "立即打开目标应用核验数据"),
-                            systemImage: "arrow.up.forward.app.fill"
+                            systemImage: safeSymbol("arrow.up.forward.app.fill")
                         )
                         .font(.subheadline.weight(.semibold))
                     }

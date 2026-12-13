@@ -176,7 +176,7 @@ struct GestaltView: View {
                     PlainToggle(L("启用内部版本标识 (Internal Build)"), infoType: .info, infoMessage: MGMsg.intBuild, isOn: store.mgKeyBinding([MGKey.intBuild]))
                         .disabled(internalGateLocked && !store.isKeyEnabled(MGKey.intBuild))
                 } header: {
-                    HeaderLabel(L("内部调试选项"), symbol: "ant")
+                    HeaderLabel(L("内部调试选项"), symbol: safeSymbol("ant"))
                 } footer: {
                     if isAppleIntellHD() && !mgOverrideGates {
                         Text("已自动锁定：Apple 内部安装模式与 Apple 智能互斥，开启会导致原生 AI 机型无法激活 Apple 智能。")
@@ -430,14 +430,14 @@ struct GestaltView: View {
                         keys: [MGKey.hypertensionNotif]
                     )
                 } header: {
-                    HeaderLabel(L("影像与健康进阶能力 (CacheData 硬件槽位)"), symbol: "waveform.badge.mic")
+                    HeaderLabel(L("影像与健康进阶能力 (CacheData 硬件槽位)"), symbol: safeSymbol("waveform.badge.mic"))
                 } footer: {
                     Text("本组能力由设备树 (IODeviceTree) 映射至二进制 CacheData 布尔槽位，必须通过动态槽位偏移直接写入 CacheData 才能绕过系统 _MGCacheSetValueForKey 有效性短路检查。本机已原生开启的硬件能力会自动锁定以防误关降级；应用后请手动重启手机生效。")
                 }
 
                 Section {
                     HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: "flask.fill")
+                        Image(systemName: safeSymbol("flask.fill"))
                             .foregroundStyle(Color.orange)
                             .padding(.top, 2)
                         VStack(alignment: .leading, spacing: 4) {
@@ -636,7 +636,7 @@ struct GestaltView: View {
                     )
                     .disabled(!store.isSiriHubConflictActive())
                 } header: {
-                    HeaderLabel(L("实验性底层特性挖掘（测试特性）"), symbol: "flask")
+                    HeaderLabel(L("实验性底层特性挖掘（测试特性）"), symbol: safeSymbol("flask"))
                 } footer: {
                     Text("所有标记 [测试特性] 的开关均严格运行在已校验的 8 字节布尔 CacheData 槽位内（零白苹果风险），但实际功能效果取决于本机协处理器与系统版本；修改后需手动重启手机生效。")
                 }
@@ -749,7 +749,7 @@ struct GestaltView: View {
                                         })
                                     }
                                 } header: {
-                                    HeaderLabel(L("数据备份与导出"), symbol: "loupe")
+                                    HeaderLabel(L("数据备份与导出"), symbol: safeSymbol("loupe"))
                                 }
                                 
                                 Section {
@@ -826,7 +826,7 @@ struct GestaltView: View {
                         InfoSheet(title: L("使用前必读")) {
                             InfoSheetCell(title: L("重要风险提示！"), symbol: "exclamationmark.triangle.fill", context: MGMsg.support)
                                 .modifier(SectionPlatter())
-                            InfoSheetCell(title: L("Apple 智能与机型伪装"), symbol: "apple.intelligence", context: MGMsg.spoofAI)
+                            InfoSheetCell(title: L("Apple 智能与机型伪装"), symbol: safeSymbol("apple.intelligence"), context: MGMsg.spoofAI)
                             InfoSheetCell(title: L("iPadOS 界面模式"), symbol: "ipad", context: MGMsg.ipadOS)
                             InfoSheetCell(title: L("解除地区限制（国行解锁）"), symbol: "map", context: MGMsg.region)
                         } button: {

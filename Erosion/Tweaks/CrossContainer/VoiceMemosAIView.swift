@@ -46,7 +46,7 @@ struct VoiceMemosAIView: View {
         List {
             Section {
                 HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "flask.fill")
+                    Image(systemName: safeSymbol("flask.fill"))
                         .foregroundStyle(Color.orange)
                         .padding(.top, 2)
                     VStack(alignment: .leading, spacing: 4) {
@@ -157,7 +157,7 @@ struct VoiceMemosAIView: View {
                     .padding(.vertical, 2)
                 }
             } header: {
-                HeaderLabel(L("[测试特性] 端侧 AI 与离线语音/视觉模型体检"), symbol: "brain.head.profile")
+                HeaderLabel(L("[测试特性] 端侧 AI 与离线语音/视觉模型体检"), symbol: safeSymbol("brain.head.profile"))
             } footer: {
                 Text("注：Apple Intelligence 核心大模型权重由系统受保护守护进程托管于 MobileAsset 只读卷中，此处统计可读的系统翻译、语音备忘录转写与视觉分析容器资产缓存。")
             }

@@ -19,13 +19,13 @@ struct HeaderLabel: View {
     var body: some View {
         if #available(iOS 26.0, *) {
             HStack(spacing: 10) {
-                Image(systemName: symbol)
+                Image(systemName: safeSymbol(symbol))
                     .frame(width: 22, alignment: .center)
                 Text(label.loc)
             }
         } else {
             HStack(spacing: 8) {
-                Image(systemName: symbol)
+                Image(systemName: safeSymbol(symbol))
                     .frame(width: 18, alignment: .center)
                 Text(label.loc)
             }

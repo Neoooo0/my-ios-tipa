@@ -46,7 +46,7 @@ struct ContentView: View {
                             title: LocalizationManager.isEnglish
                                 ? "Running Inside LiveContainer"
                                 : "检测到当前运行在 LiveContainer 内",
-                            symbol: "shippingbox.circle.fill",
+                            symbol: safeSymbol("shippingbox.circle.fill"),
                             text: LocalizationManager.isEnglish
                                 ? "Currently running inside LiveContainer: if container authorization fails, please check host App Group configuration in LiveContainer's app settings, or install as a standalone sideloaded app."
                                 : "当前运行在 LiveContainer 内，若遇到容器授权失败，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。",
@@ -63,7 +63,7 @@ struct ContentView: View {
                             title: LocalizationManager.isEnglish
                                 ? "Do NOT Uninstall Erosion (\(stagingVault.activeStagedItemsCount) Staged)"
                                 : "切勿卸载 Erosion（暂存舱有 \(stagingVault.activeStagedItemsCount) 份待还原数据）",
-                            symbol: "externaldrive.badge.exclamationmark",
+                            symbol: safeSymbol("externaldrive.badge.exclamationmark"),
                             text: LocalizationManager.isEnglish
                                 ? "APFS Swap Vault holds \(stagingVault.activeStagedItemsCount) staged app snapshot(s) awaiting restore. Do NOT delete Erosion until you restore and release the vault in Tweaks → App & Game Save Manager."
                                 : "APFS 零空间暂存舱当前保存着 \(stagingVault.activeStagedItemsCount) 份应用数据等待还原。请前往「功能修改 → 应用与游戏存档管理」完成还原并释放暂存舱前，切勿卸载本应用！",
@@ -77,7 +77,7 @@ struct ContentView: View {
                                 LocalizationManager.isEnglish
                                     ? "Open App & Game Save Manager (APFS Vault)"
                                     : "前往：应用与游戏存档管理 (APFS 暂存舱)",
-                                systemImage: "bolt.shield.fill"
+                                systemImage: safeSymbol("bolt.shield.fill")
                             )
                             .foregroundStyle(.orange)
                             .fontWeight(.semibold)
@@ -89,7 +89,7 @@ struct ContentView: View {
                     LogView()
                         .modifier(TerminalPlatter())
                 } header: {
-                    HeaderLabel("运行日志", symbol: "apple.terminal")
+                    HeaderLabel("运行日志", symbol: safeSymbol("apple.terminal"))
                 } footer: {
                     Text("v\(AppInfo.appVersion) (Build \(AppInfo.appBuild)) · \(UIDevice.current.systemName) \(UIDevice.current.systemVersion) (\(buildNumber())) · \(machineName())")
                 }
@@ -101,7 +101,7 @@ struct ContentView: View {
                     Button {
                         promptGlobalFactoryRestore()
                     } label: {
-                        Label("一键恢复原机出厂参数", systemImage: "arrow.counterclockwise.shield.fill")
+                        Label("一键恢复原机出厂参数", systemImage: safeSymbol("arrow.counterclockwise.shield.fill"))
                     }
                 } header: {
                     HeaderLabel("快捷操作", symbol: "gearshape")

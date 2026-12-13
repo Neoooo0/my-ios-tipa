@@ -164,7 +164,7 @@ struct AppDataBackupView: View {
                 Section {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack(alignment: .top, spacing: 10) {
-                            Image(systemName: "externaldrive.badge.timemachine")
+                            Image(systemName: safeSymbol("externaldrive.badge.timemachine"))
                                 .font(.title2)
                                 .foregroundStyle(stagingVault.activeStagedItemsCount > 0 ? Color.orange : Color.accentColor)
                             VStack(alignment: .leading, spacing: 3) {
@@ -219,7 +219,7 @@ struct AppDataBackupView: View {
                                             "Open APFS Swap Vault",
                                             "打开 APFS 零空间暂存舱"
                                         ),
-                                    systemImage: "bolt.shield.fill"
+                                    systemImage: safeSymbol("bolt.shield.fill")
                                 )
                                 .font(.subheadline.weight(.semibold))
                                 Spacer()
@@ -241,7 +241,7 @@ struct AppDataBackupView: View {
                                         "Usage Guide: 6-Step Swap & Cross-App Migration",
                                         "使用说明：无损重装换签与多开搬家步骤"
                                     ),
-                                    systemImage: "book.pages.fill"
+                                    systemImage: safeSymbol("book.pages.fill")
                                 )
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
@@ -258,7 +258,7 @@ struct AppDataBackupView: View {
                 } header: {
                     HeaderLabel(
                         apfsVaultText("APFS Zero-Space Swap Vault", "APFS 零空间暂存舱"),
-                        symbol: "bolt.shield.fill"
+                        symbol: safeSymbol("bolt.shield.fill")
                     )
                 }
 
@@ -283,7 +283,7 @@ struct AppDataBackupView: View {
                         isOn: $includeSystemApps
                     )
                 } header: {
-                    HeaderLabel(L("备份与筛选控制"), symbol: "slider.horizontal.3")
+                    HeaderLabel(L("备份与筛选控制"), symbol: safeSymbol("slider.horizontal.3"))
                 }
 
                 if !backups.isEmpty {
@@ -382,7 +382,7 @@ struct AppDataBackupView: View {
                                     } label: {
                                         Label(
                                             apfsVaultText("APFS Stage", "APFS 极速暂存"),
-                                            systemImage: "bolt.shield.fill"
+                                            systemImage: safeSymbol("bolt.shield.fill")
                                         )
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(Color.accentColor)
@@ -393,7 +393,7 @@ struct AppDataBackupView: View {
                                     Button {
                                         backupContainer(item)
                                     } label: {
-                                        Label("备份存档", systemImage: "externaldrive.badge.plus")
+                                        Label("备份存档", systemImage: safeSymbol("externaldrive.badge.plus"))
                                             .font(.caption)
                                     }
                                     .buttonStyle(.borderless)
@@ -406,7 +406,7 @@ struct AppDataBackupView: View {
                                     } label: {
                                         Label(
                                             apfsVaultText("Documents", "文档目录"),
-                                            systemImage: "folder.badge.gearshape"
+                                            systemImage: safeSymbol("folder.badge.gearshape")
                                         )
                                         .font(.caption)
                                         .lineLimit(1)
@@ -446,7 +446,7 @@ struct AppDataBackupView: View {
                         }
                     }
                 } header: {
-                    HeaderLabel(L("应用与游戏存档列表 (\(filteredContainers.count))"), symbol: "gamecontroller.fill")
+                    HeaderLabel(L("应用与游戏存档列表 (\(filteredContainers.count))"), symbol: safeSymbol("gamecontroller.fill"))
                 } footer: {
                     Text(apfsVaultText(
                         "Tap \"APFS Stage\" for zero-space same-device app swap; tap \"Backup Save\" to archive Documents & Preferences as ZIP; tap \"Documents\" or \"Preferences\" to edit game saves or configs.",
@@ -991,7 +991,7 @@ struct ContainerSubdirBrowserView: View {
                 FileBrowserView(path: targetURL, shouldGrant: true)
             } else if let errorMsg {
                 List {
-                    CompactAlert(title: L("无法打开容器目录！"), symbol: "folder.badge.questionmark", text: errorMsg)
+                    CompactAlert(title: L("无法打开容器目录！"), symbol: safeSymbol("folder.badge.questionmark"), text: errorMsg)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }

@@ -664,7 +664,7 @@ struct MGInspectorView: View {
 
                 if let key = primaryDesc?.obfuscatedKey, let liveVal = selectedSlotLiveCache[key] {
                     HStack(spacing: 4) {
-                        Image(systemName: "bolt.horizontal.circle.fill")
+                        Image(systemName: safeSymbol("bolt.horizontal.circle.fill"))
                             .foregroundStyle(Color.green)
                         Text("MGCopyAnswer 实时返回：\(liveVal)")
                             .font(.system(.caption2, design: .monospaced).weight(.semibold))

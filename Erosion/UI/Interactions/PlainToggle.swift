@@ -39,7 +39,7 @@ struct PlainToggle: View {
             Toggle(isOn: $isOn) {
                 HStack(spacing: 10) {
                     if !icon.isEmpty {
-                        Image(systemName: icon)
+                        Image(systemName: safeSymbol(icon))
                             .frame(width: 22, height: 22, alignment: .center)
                     }
                     VStack(alignment: .leading, spacing: 3) {

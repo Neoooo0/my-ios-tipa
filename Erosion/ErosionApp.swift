@@ -42,6 +42,7 @@ struct ErosionApp: App {
 
         // iOS 16 appearance normalization (iOS 15+ APIs only)
         iOS16Appearance.configure()
+        iOS16RuntimeTuning.apply()
         
         #if DEBUG
         weOnADebugBuild = true

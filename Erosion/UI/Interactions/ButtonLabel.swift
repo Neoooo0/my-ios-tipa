@@ -31,7 +31,7 @@ struct ButtonLabel: View {
                         .scaledToFit()
                         .frame(width: 22, height: 22)
                 } else {
-                    Image(systemName: symbol)
+                    Image(systemName: safeSymbol(symbol))
                         .frame(width: 22, height: 22, alignment: .center)
                 }
             }

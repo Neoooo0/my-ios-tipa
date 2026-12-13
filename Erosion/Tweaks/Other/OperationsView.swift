@@ -99,7 +99,7 @@ struct OperationsView: View {
                     .disabled(normalizedFileName.isEmpty)
                 }
             } header: {
-                HeaderLabel(L("目标文件"), symbol: "dot.scope")
+                HeaderLabel(L("目标文件"), symbol: safeSymbol("dot.scope"))
             }
             
             Section {

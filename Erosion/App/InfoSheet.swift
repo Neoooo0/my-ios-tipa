@@ -40,7 +40,7 @@ struct InfoSheetCell: View {
     var body: some View {
         VStack {
             HStack(spacing: 8) {
-                Image(systemName: symbol)
+                Image(systemName: safeSymbol(symbol))
                     .frame(width: 24, height: 22, alignment: .center)
                     .foregroundStyle(Color.accentColor)
                 Text(title.loc)

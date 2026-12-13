@@ -250,7 +250,7 @@ struct PosterBoardView: View {
                                 }
                                 .disabled(!hasContainerAccess || pbContainerPath.isEmpty || isResolvingContainer)
                             } header: {
-                                HeaderLabel(L("数据管理"), symbol: "loupe")
+                                HeaderLabel(L("数据管理"), symbol: safeSymbol("loupe"))
                             } footer: {
                                 Text("如果应用自定义壁纸后无法正常显示，可尝试重置上方任意对应类型的壁纸扩展缓存。")
                             }
@@ -335,7 +335,7 @@ struct PosterBoardView: View {
     private var camloGuideCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "sparkles.tv.fill")
+                Image(systemName: safeSymbol("sparkles.tv.fill"))
                     .font(.title3)
                     .foregroundStyle(Color.accentColor)
                     .padding(.top, 1)

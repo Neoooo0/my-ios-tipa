@@ -67,7 +67,7 @@ struct WiFiShareSheet: View {
                     Section {
                         CompactAlert(
                             title: LocalizationManager.isEnglish ? "Wi-Fi IP Unavailable" : "未检测到 Wi-Fi 局域网 IP",
-                            symbol: "wifi.exclamationmark",
+                            symbol: safeSymbol("wifi.exclamationmark"),
                             text: LocalizationManager.isEnglish
                                 ? "Connect to Wi-Fi (en0) on the same LAN as your computer or phone, then tap Refresh IP."
                                 : "请确认设备已连接至同一局域网 Wi-Fi (en0)，然后点击下方刷新 IP。",
@@ -239,7 +239,7 @@ struct WiFiShareSheet: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         } icon: {
-                            Image(systemName: "iphone.radiowaves.left.and.right")
+                            Image(systemName: safeSymbol("iphone.radiowaves.left.and.right"))
                                 .foregroundStyle(.green)
                                 .font(.caption)
                         }

@@ -159,7 +159,7 @@ struct ConfigView: View {
                             Button(role: .destructive) {
                                 cleanFakeSupervisionOnly()
                             } label: {
-                                Label("一键安全清除伪监管残留 (保留锁屏文字)", systemImage: "shield.lefthalf.filled.badge.checkmark")
+                                Label("一键安全清除伪监管残留 (保留锁屏文字)", systemImage: safeSymbol("shield.lefthalf.filled.badge.checkmark"))
                                     .font(.footnote.weight(.medium))
                             }
                             .buttonStyle(.borderedProminent)
@@ -180,7 +180,7 @@ struct ConfigView: View {
                             reset()
                         })
                     } label: {
-                        Label("恢复默认", systemImage: "gobackward")
+                        Label("恢复默认", systemImage: safeSymbol("gobackward"))
                             .labelStyle(.iconOnly)
                     }
                     .disabled(!hasAccess)

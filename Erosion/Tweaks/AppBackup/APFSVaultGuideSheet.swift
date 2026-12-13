@@ -35,7 +35,7 @@ struct APFSVaultGuideSheet: View {
     private var comparisonSection: some View {
         Section {
             modeRow(
-                symbol: "bolt.shield.fill",
+                symbol: safeSymbol("bolt.shield.fill"),
                 tint: .orange,
                 title: apfsVaultText(
                     "APFS Zero-Space Stage (Same-Device Re-sign / Swap)",
@@ -47,7 +47,7 @@ struct APFSVaultGuideSheet: View {
                 )
             )
             modeRow(
-                symbol: "externaldrive.badge.plus",
+                symbol: safeSymbol("externaldrive.badge.plus"),
                 tint: .blue,
                 title: apfsVaultText(
                     "ZIP Save Backup (Export & Cross-Device Archive)",
@@ -201,7 +201,7 @@ struct APFSVaultGuideSheet: View {
         } header: {
             HeaderLabel(
                 apfsVaultText("3 Critical Safety Rules", "四、三条防翻车红线"),
-                symbol: "hand.raised.fill"
+                symbol: safeSymbol("hand.raised.fill")
             )
         }
     }
@@ -210,7 +210,7 @@ struct APFSVaultGuideSheet: View {
 
     private func modeRow(symbol: String, tint: Color, title: String, detail: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: symbol)
+            Image(systemName: safeSymbol(symbol))
                 .font(.title3)
                 .foregroundStyle(tint)
                 .frame(width: 24)
@@ -246,7 +246,7 @@ struct APFSVaultGuideSheet: View {
 
     private func warningBullet(symbol: String, color: Color, text: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: symbol)
+            Image(systemName: safeSymbol(symbol))
                 .foregroundStyle(color)
                 .frame(width: 20)
                 .padding(.top, 2)
