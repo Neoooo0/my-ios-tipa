@@ -1,0 +1,11 @@
+.DS_Store
+build/
+xcuserdata/
+xcshareddata/
+*.ipa
+*.xcuserstate
+.ldid.*
+derivedData/
+.stage/
+out/
+*.tipa
